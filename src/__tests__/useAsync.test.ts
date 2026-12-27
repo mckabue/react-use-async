@@ -59,6 +59,23 @@ describe('useAsync', () => {
     expect(mockFn).toHaveBeenCalledWith('arg1', 'arg2')
   })
 
+  it('gives the result of execute() to its caller, and undefined when it fails', async () => {
+    const mockFn = jest
+      .fn<(id: string) => Promise<string>>()
+      .mockResolvedValueOnce('first')
+      .mockRejectedValueOnce(new Error('test error'))
+
+    const { result } = renderHook(() => useAsync(mockFn, [], {}, false))
+    const answers: (string | undefined)[] = []
+    await act(async () => {
+      answers.push(await result.current.execute('1'))
+      answers.push(await result.current.execute('2'))
+    })
+
+    expect(answers).toEqual(['first', undefined])
+    expect(result.current.error?.message).toBe('test error')
+  })
+
   it('should handle continueWith and merge data', async () => {
     const mockFn = jest.fn().mockResolvedValue({ items: [1, 2] })
 

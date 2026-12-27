@@ -125,7 +125,7 @@ function InfiniteList() {
 | `executionCount` | `number` | Number of times `execute()` has been called |
 | `error` | `Error \| null` | Error from last operation |
 | `clearError` | `() => void` | Clear the current error state |
-| `execute` | `(...args: A) => Promise<void>` | Manually trigger the async callback |
+| `execute` | `(...args: A) => Promise<R \| undefined>` | Manually trigger the async callback. Gives its result, or `undefined` when it fails |
 | `continueWith` | `(cb, merger) => () => Promise<void>` | Continue with data merging |
 
 ### `useDelayedAsync(asyncCallback, dependencies?, timing?)`
@@ -145,7 +145,7 @@ const { data, execute } = useAsync<User[], [string]>(
 );
 
 // data is User[] | null
-// execute accepts (query: string) => Promise<void>
+// execute accepts (query: string) => Promise<User[] | undefined>
 ```
 
 ## Development

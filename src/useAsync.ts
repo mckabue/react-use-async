@@ -41,8 +41,8 @@ export type AsyncResponseType<R, A extends any[]> = {
   error: Error | null | undefined
   /** Clear the current error state. Useful for dismissing errors on navigation or user action. */
   clearError: () => void
-  /** Manually trigger the async callback with arguments. */
-  execute: (...args: A) => Promise<void>
+  /** Manually trigger the async callback with arguments. It gives the result, or undefined when it fails. */
+  execute: (...args: A) => Promise<R | undefined>
   /**
    * Continue with an additional async operation, merging results with the existing data.
    * Returns a function that, when called, executes the continuation.
@@ -102,6 +102,7 @@ export const useAsync = <R, A extends any[]>(
       } else {
         setData(response)
       }
+      return response
     } catch (err: unknown) {
       setError(err as Error)
     } finally {
