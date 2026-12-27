@@ -50,7 +50,7 @@ export type AsyncResponseType<R, A extends any[]> = {
   continueWith: (
     continueCallback: () => Promise<R>,
     merger: MergeType<R>,
-  ) => () => Promise<void>
+  ) => () => ReturnType<AsyncResponseType<R, A>['execute']>
 }
 
 /**
