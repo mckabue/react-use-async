@@ -126,7 +126,7 @@ function InfiniteList() {
 | `error` | `Error \| null` | Error from last operation |
 | `clearError` | `() => void` | Clear the current error state |
 | `execute` | `(...args: A) => Promise<R \| undefined>` | Manually trigger the async callback. Gives its result, or `undefined` when it fails |
-| `continueWith` | `(cb, merger) => () => Promise<void>` | Continue with data merging |
+| `continueWith` | `(cb, merger) => () => Promise<R \| undefined>` | Continue with data merging. It gives the new part, not the merged data, or `undefined` when it fails |
 
 ### `useDelayedAsync(asyncCallback, dependencies?, timing?)`
 

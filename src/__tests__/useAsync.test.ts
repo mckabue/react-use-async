@@ -103,6 +103,31 @@ describe('useAsync', () => {
     expect(result.current.isContinuing).toBe(false)
   })
 
+  it('gives the new page of continueWith() to its caller, and undefined when it fails', async () => {
+    const { result } = renderHook(() => useAsync(async () => [1, 2]))
+    await waitFor(() => {
+      expect(result.current.data).toEqual([1, 2])
+    })
+
+    const loadPage = jest
+      .fn<() => Promise<number[]>>()
+      .mockResolvedValueOnce([3, 4])
+      .mockRejectedValueOnce(new Error('test error'))
+    const loadMore = result.current.continueWith(loadPage, (old, page) => [
+      ...(old ?? []),
+      ...(page ?? []),
+    ])
+    const answers: (number[] | undefined)[] = []
+    await act(async () => {
+      answers.push(await loadMore())
+      answers.push(await loadMore())
+    })
+
+    expect(answers).toEqual([[3, 4], undefined])
+    expect(result.current.data).toEqual([1, 2, 3, 4])
+    expect(result.current.error?.message).toBe('test error')
+  })
+
   it('should clear error on new execution', async () => {
     const error = new Error('test error')
     const mockFn = jest
