@@ -1,7 +1,7 @@
 import type { DependencyList } from 'react'
 import { debounceAsync } from './debounceAsync'
 import { throttleAsync } from './throttleAsync'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 /**
  * Merge function type for combining old and new async data.
@@ -86,27 +86,38 @@ export const useAsync = <R, A extends any[]>(
   const [error, setError] = useState<Error | null | undefined>(null)
   const [args, setArgs] = useState<A>([] as unknown as A)
   const [executionCount, setExecutionCount] = useState(0)
+  const latestCallbackP = useRef<Promise<R | undefined>>(undefined)
 
   const executeOrContinue = async (
     callback: () => Promise<R>,
     setIsLoading: typeof setIsExecuting,
     merger?: MergeType<R>,
   ) => {
+    // A new execution drops the continuations of the older one, so nobody waits for them.
+    if (!merger) {
+      setIsContinuing(false)
+    }
     setIsLoading(true)
     setError(null)
     setExecutionCount((prev) => prev + 1)
+    const callbackP = (async () => callback())()
+    // A continuation belongs to the execution that it continues.
+    const executionP = merger ? latestCallbackP.current : callbackP
+    latestCallbackP.current = executionP
     try {
-      const response = await callback()
-      if (merger) {
-        setData((prevData) => merger(prevData, response))
-      } else {
-        setData(response)
+      const response = await callbackP
+      if (latestCallbackP.current === executionP) {
+        setData((prevData) => (merger ? merger(prevData, response) : response))
       }
       return response
     } catch (err: unknown) {
-      setError(err as Error)
+      if (latestCallbackP.current === executionP) {
+        setError(err as Error)
+      }
     } finally {
-      setIsLoading(false)
+      if (latestCallbackP.current === executionP) {
+        setIsLoading(false)
+      }
     }
   }
 
