@@ -125,7 +125,7 @@ function InfiniteList() {
 | `executionCount` | `number` | Number of times `execute()` has been called |
 | `error` | `Error \| null` | Error from last operation |
 | `clearError` | `() => void` | Clear the current error state |
-| `execute` | `(...args: A) => Promise<R \| undefined>` | Manually trigger the async callback. Gives its result, or `undefined` when it fails |
+| `execute` | `(...args: A) => Promise<R \| undefined>` | Manually trigger the async callback. Gives its result, or `undefined` when it fails or when `throttle` drops the call |
 | `continueWith` | `(cb, merger) => () => Promise<R \| undefined>` | Continue with data merging. It gives the new part, not the merged data, or `undefined` when it fails |
 
 ### `useDelayedAsync(asyncCallback, dependencies?, timing?)`
@@ -171,16 +171,16 @@ Then run these from this package:
 Verify the exact payload a release would upload, without uploading it:
 
 ```bash
-npm pack --dry-run
+pnpm pack --pack-destination /tmp
 ```
 
-Publish:
+Publish with pnpm. npm ignores the `dist` entry points in `publishConfig`, so `npm publish` stops with an error:
 
 ```bash
 npm run clean && npm run build && npm test   # the chain prepublishOnly runs for you
 npm version patch                            # or minor / major
 git push --follow-tags
-npm publish
+pnpm publish
 ```
 
 ## License

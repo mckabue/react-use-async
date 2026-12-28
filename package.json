@@ -1,6 +1,6 @@
 {
   "name": "@mckabue/react-use-async",
-  "version": "2.0.2",
+  "version": "3.0.0",
   "description": "A lightweight React hook for managing async operations with loading states, error handling, and data merging.",
   "keywords": [
     "react",
@@ -13,7 +13,6 @@
   ],
   "author": "Kabui Charles",
   "license": "MIT",
-  "packageManager": "npm@11.8.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mckabue/react-use-async.git"
@@ -26,8 +25,7 @@
   "module": "src/index.ts",
   "types": "src/index.ts",
   "files": [
-    "src",
-    "!src/__tests__",
+    "dist",
     "README.md",
     "LICENSE"
   ],
@@ -48,12 +46,7 @@
         "import": "./dist/index.esm.js",
         "require": "./dist/index.cjs.js"
       }
-    },
-    "files": [
-      "dist",
-      "README.md",
-      "LICENSE"
-    ]
+    }
   },
   "scripts": {
     "build": "vite build",
@@ -66,13 +59,14 @@
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
     "format": "prettier --write src vite.config.ts jest.config.cjs eslint.config.mjs package.json",
-    "prepublishOnly": "npm run clean && npm run build && npm test"
+    "prepublishOnly": "case $npm_config_user_agent in pnpm/*) ;; *) echo 'Use pnpm publish: npm ignores publishConfig' >&2; exit 1 ;; esac && npm run clean && npm run build && npm test"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@microsoft/api-extractor": "^7.59.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.2",
     "@types/jest": "^30.0.0",
