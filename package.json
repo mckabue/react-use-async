@@ -1,6 +1,6 @@
 {
   "name": "@mckabue/react-use-async",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "A lightweight React hook for managing async operations with loading states, error handling, and data merging.",
   "keywords": [
     "react",
@@ -38,18 +38,23 @@
   },
   "publishConfig": {
     "main": "dist/index.cjs.js",
-    "module": "dist/index.esm.js",
+    "module": "dist/index.mjs",
     "types": "dist/index.d.ts",
     "exports": {
       ".": {
-        "types": "./dist/index.d.ts",
-        "import": "./dist/index.esm.js",
-        "require": "./dist/index.cjs.js"
+        "import": {
+          "types": "./dist/index.d.mts",
+          "default": "./dist/index.mjs"
+        },
+        "require": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.cjs.js"
+        }
       }
     }
   },
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && cp dist/index.d.ts dist/index.d.mts",
     "dev": "tsc -p tsconfig.json --noEmit",
     "clean": "rm -rf dist",
     "test": "jest",

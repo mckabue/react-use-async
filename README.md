@@ -140,8 +140,6 @@ Fully typed with generics:
 // Type-safe response and arguments
 const { data, execute } = useAsync<User[], [string]>(
   async (query: string) => searchUsers(query),
-  [],
-  false,
 );
 
 // data is User[] | null
@@ -165,7 +163,7 @@ Then run these from this package:
 | `npm run lint` | `eslint src` |
 | `npm run lint:fix` | `eslint src --fix` |
 | `npm run format` | `prettier --write` over `src`, the config files and `package.json` |
-| `npm run build` | `vite build` to `dist/index.cjs.js`, `dist/index.esm.js`, `dist/index.d.ts` |
+| `npm run build` | build `dist/index.cjs.js`, `dist/index.mjs` and their type files |
 | `npm run clean` | remove `dist` |
 
 Verify the exact payload a release would upload, without uploading it:

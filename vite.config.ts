@@ -9,7 +9,7 @@ export default defineConfig({
       name: 'ReactUseAsync',
       formats: ['es', 'cjs'],
       fileName: (format: string) =>
-        `index.${format === 'es' ? 'esm' : format}.js`,
+        format === 'es' ? 'index.mjs' : 'index.cjs.js',
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime'],
