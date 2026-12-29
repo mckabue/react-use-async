@@ -54,7 +54,7 @@
     }
   },
   "scripts": {
-    "build": "vite build && cp dist/index.d.ts dist/index.d.mts",
+    "build": "vite build && node -e \"fs.copyFileSync('dist/index.d.ts', 'dist/index.d.mts')\"",
     "dev": "tsc -p tsconfig.json --noEmit",
     "clean": "rm -rf dist",
     "test": "jest",
